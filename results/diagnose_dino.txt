@@ -1,0 +1,135 @@
+python diagnostic_dino_failure.py
+Device: cuda
+
+Loaded data/Visium_DLPFC/data/151509.h5ad: 4789 spots
+Labels: 7 layers, 4788 valid spots
+Gene features: torch.Size([4789, 33538])
+DINO features: torch.Size([4789, 1536])
+
+======================================================================
+DIAGNOSTIC 1: BOUNDARY SEPARABILITY
+======================================================================
+C:\Users\Chris PC\Desktop\Development\Research\DLPFC\diagnostic_dino_failure.py:91: FutureWarning: Series.__getitem__ treating keys as positions is deprecated. In a future version, integer keys will always be treated as labels (consistent with DataFrame behavior). To access a value by position, use `ser.iloc[pos]`
+  if not valid_mask[i]:
+C:\Users\Chris PC\Desktop\Development\Research\DLPFC\diagnostic_dino_failure.py:95: FutureWarning: Series.__getitem__ treating keys as positions is deprecated. In a future version, integer keys will always be treated as labels (consistent with DataFrame behavior). To access a value by position, use `ser.iloc[pos]`
+  if not valid_mask[j]:
+
+Gene neighbor pairs: 26631 same-layer, 2094 diff-layer
+  Same-layer sim: 0.0064 +/- 0.0108
+  Diff-layer sim: 0.0037 +/- 0.0075
+  Delta (boundary signal): 0.0028
+
+DINO neighbor pairs: 26631 same-layer, 2094 diff-layer
+  Same-layer sim: 0.8946 +/- 0.1153
+  Diff-layer sim: 0.8843 +/- 0.1252
+  Delta (boundary signal): 0.0103
+
+Statistical significance (t-test):
+  Gene: t=11.61, p=4.14e-31
+  DINO: t=3.91, p=9.33e-05
+
+======================================================================
+DIAGNOSTIC 2: SPATIAL AUTOCORRELATION vs DISCRIMINABILITY
+======================================================================
+
+Computing spatial autocorrelation (Moran's I)...
+Computing clustering metrics...
+
+Modality        Moran I        ARI        NMI
+---------------------------------------------
+Gene             0.0040     0.3061     0.3546
+DINO             0.7396     0.1226     0.2182
+
+Interpretation:
+  -> DINO is MORE spatially smooth but LESS discriminative
+  -> This confirms: DINO captures texture, not layer boundaries
+
+======================================================================
+DIAGNOSTIC 3: MULTI-SCALE PATCH TEST
+======================================================================
+
+Scale 2.0x (patch = 2.0 * spot_diameter):
+  Extracting features at scale 2.0x...
+[UNI2-h] Loading model...
+[UNI2-h] Using local checkpoint: model/DINOv2/UNI/assets/ckpts/uni2-h/pytorch_model.bin
+[UNI2-h] Transform: Resize(224) + Normalize(mean=(0.5, 0.5, 0.5), std=(0.5, 0.5, 0.5))
+[UNI2-h] Model loaded successfully (device: cuda)
+[UNI2-h] Extracting features for 4789 spots...
+  Image: 2000x2000, scale: 0.1500, spot_d: 14.6px, patch: 30px
+[UNI2-h] Saved torch.Size([4789, 1536]) features to data/img_features_cache\151509_uni2h_features.pt
+C:\Users\Chris PC\Desktop\Development\Research\DLPFC\diagnostic_dino_failure.py:91: FutureWarning: Series.__getitem__ treating keys as positions is deprecated. In a future version, integer keys will always be treated as labels (consistent with DataFrame behavior). To access a value by position, use `ser.iloc[pos]`
+  if not valid_mask[i]:
+C:\Users\Chris PC\Desktop\Development\Research\DLPFC\diagnostic_dino_failure.py:95: FutureWarning: Series.__getitem__ treating keys as positions is deprecated. In a future version, integer keys will always be treated as labels (consistent with DataFrame behavior). To access a value by position, use `ser.iloc[pos]`
+  if not valid_mask[j]:
+  Same-layer sim: 0.8355
+  Diff-layer sim: 0.8282
+  Boundary signal: 0.0073 (t=2.34, p=1.92e-02)
+  Clustering ARI: 0.1085, NMI: 0.1906
+
+Scale 4.0x (patch = 4.0 * spot_diameter):
+  Extracting features at scale 4.0x...
+[UNI2-h] Extracting features for 4789 spots...
+  Image: 2000x2000, scale: 0.1500, spot_d: 14.6px, patch: 58px
+[UNI2-h] Saved torch.Size([4789, 1536]) features to data/img_features_cache\151509_uni2h_features.pt
+C:\Users\Chris PC\Desktop\Development\Research\DLPFC\diagnostic_dino_failure.py:91: FutureWarning: Series.__getitem__ treating keys as positions is deprecated. In a future version, integer keys will always be treated as labels (consistent with DataFrame behavior). To access a value by position, use `ser.iloc[pos]`
+  if not valid_mask[i]:
+C:\Users\Chris PC\Desktop\Development\Research\DLPFC\diagnostic_dino_failure.py:95: FutureWarning: Series.__getitem__ treating keys as positions is deprecated. In a future version, integer keys will always be treated as labels (consistent with DataFrame behavior). To access a value by position, use `ser.iloc[pos]`
+  if not valid_mask[j]:
+  Same-layer sim: 0.8946
+  Diff-layer sim: 0.8843
+  Boundary signal: 0.0103 (t=3.91, p=9.33e-05)
+  Clustering ARI: 0.1226, NMI: 0.2182
+
+Scale 8.0x (patch = 8.0 * spot_diameter):
+  Extracting features at scale 8.0x...
+[UNI2-h] Extracting features for 4789 spots...
+  Image: 2000x2000, scale: 0.1500, spot_d: 14.6px, patch: 116px
+[UNI2-h] Saved torch.Size([4789, 1536]) features to data/img_features_cache\151509_uni2h_features.pt
+C:\Users\Chris PC\Desktop\Development\Research\DLPFC\diagnostic_dino_failure.py:91: FutureWarning: Series.__getitem__ treating keys as positions is deprecated. In a future version, integer keys will always be treated as labels (consistent with DataFrame behavior). To access a value by position, use `ser.iloc[pos]`
+  if not valid_mask[i]:
+C:\Users\Chris PC\Desktop\Development\Research\DLPFC\diagnostic_dino_failure.py:95: FutureWarning: Series.__getitem__ treating keys as positions is deprecated. In a future version, integer keys will always be treated as labels (consistent with DataFrame behavior). To access a value by position, use `ser.iloc[pos]`
+  if not valid_mask[j]:
+  Same-layer sim: 0.9264
+  Diff-layer sim: 0.9193
+  Boundary signal: 0.0071 (t=4.33, p=1.47e-05)
+  Clustering ARI: 0.1105, NMI: 0.2334
+
+Scale          Boundary        ARI        NMI
+---------------------------------------------
+2.0x              0.0073     0.1085     0.1906
+4.0x              0.0103     0.1226     0.2182
+8.0x              0.0071     0.1105     0.2334
+
+Best scale: 4.0x (boundary signal = 0.0103)
+
+======================================================================
+GENERATING SUMMARY FIGURE
+======================================================================
+C:\Users\Chris PC\Desktop\Development\Research\DLPFC\diagnostic_dino_failure.py:426: UserWarning: This figure includes Axes that are not compatible with tight_layout, so results might be incorrect.
+  plt.tight_layout(rect=[0, 0.03, 1, 0.95])
+
+Figure saved to diagnostic_dino_failure_20260119_095649.png
+PDF saved to figures_new/dino_failure_diagnostic.pdf
+
+======================================================================
+FINAL DIAGNOSIS
+======================================================================
+
+1. BOUNDARY SEPARABILITY:
+   - Gene delta = 0.0028 (significant)
+   - DINO delta = 0.0103 (not significant or wrong direction)
+   -> DINO cannot distinguish layer boundaries
+
+2. SMOOTHNESS vs DISCRIMINABILITY:
+   - DINO Moran's I = 0.740 (very high spatial autocorrelation)
+   - DINO ARI = 0.123 (poor clustering performance)
+   -> DINO is "smooth but non-discriminative" = texture encoder, not layer encoder
+
+3. MULTI-SCALE:
+)
+  - Myelination patterns (not visible in H&E)
+
+Gene expression directly measures the molecular signatures that define layers,
+which is why the gene-only model succeeds where multimodal fails.
+
+

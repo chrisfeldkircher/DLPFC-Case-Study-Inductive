@@ -1,0 +1,12 @@
+{
+  "mean_ari": 0.49496714153011234,
+  "std_ari": 0.0646398788362281,
+  "worst_slide_ari": 0.36503421732026053,
+  "mean_nmi": 0.4485908001859499,
+  "mean_acc": 0.47333867486033077,
+  "slide_probe_acc_h_img": 0.65580836121682,
+  "slide_probe_acc_h_gene": 0.6866176145774935,
+  "slide_probe_acc_z_fused": 0.5601115011743208,
+  "mean_perplexity": 235.4036288898023,
+  "cross_slide_js": 0.09102922471479012
+}

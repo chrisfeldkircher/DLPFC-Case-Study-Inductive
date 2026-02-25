@@ -1,0 +1,617 @@
+
+================================================================================
+LOO Test Slide: 151507
+================================================================================
+Training slides: ['151508', '151509', '151510', '151669', '151670', '151671', '151672']
+
+--- Loading data with global HVG alignment ---
+Loading data from /Users/chris/Desktop/Research/DLPFC/data/Visium_DLPFC
+Data path: /Users/chris/Desktop/Research/DLPFC/data/Visium_DLPFC/data
+Ground truth path: /Users/chris/Desktop/Research/DLPFC/data/Visium_DLPFC/DLPFC_annotations
+Ground truth files: ['151672_truth.txt', '151509_truth.txt', '151674_truth.txt', '151510_truth.txt', '151673_truth.txt', '151508_truth.txt', '151675_truth.txt', '151669_truth.txt', '151670_truth.txt', '151676_truth.txt', '151671_truth.txt', '151507_truth.txt']
+Data files: ['151675.h5ad', '151507.h5ad', '151510.h5ad', '151674.h5ad', '151669.h5ad', '151673.h5ad', '151672.h5ad', '151671.h5ad', '151670.h5ad', '151509.h5ad', '151676.h5ad', '151508.h5ad']
+
+Computing GLOBAL HVGs across 7 slides: ['151508', '151509', '151510', '151669', '151670', '151671', '151672']
+  Combined: 29091 spots, 33538 common genes
+OMP: Info #276: omp_set_nested routine deprecated, please use omp_set_max_active_levels instead.
+  Selected 3000 HVGs
+  Final HVG count (present in all slides): 3000
+
+Verifying gene alignment across slides...
+  ✓ All 12 slides have identical gene order
+  First 5 genes: ['AL627309.1', 'AL645608.1', 'PERM1', 'RNF223', 'LINC01342']
+  Last 5 genes: ['S100B', 'MT-ATP8', 'MT-ND4L', 'BX004987.1', 'AC240274.1']
+
+Sanity Check: Gene Alignment
+  Reference slide: 151675
+  Number of genes: 3000
+  First 5 genes: ['AL627309.1', 'AL645608.1', 'PERM1', 'RNF223', 'LINC01342']
+  ✓ All 12 slides have identical gene order
+
+--- Converting to PyG Data ---
+Converting 151675 (extended edges=True)...
+Converting 151507 (extended edges=True)...
+Converting 151510 (extended edges=True)...
+Converting 151674 (extended edges=True)...
+Converting 151669 (extended edges=True)...
+Converting 151673 (extended edges=True)...
+Converting 151672 (extended edges=True)...
+Converting 151671 (extended edges=True)...
+Converting 151670 (extended edges=True)...
+Converting 151509 (extended edges=True)...
+Converting 151676 (extended edges=True)...
+Converting 151508 (extended edges=True)...
+
+--- Training VQVAE_GAT_DINOv2 (Inductive) ---
+============================================================
+Stage 1: VQ-VAE Pre-training (7 slide(s))
+============================================================
+Epoch  50/100 - Recon: 0.0920, VQ: 0.0025, Perplexity: 152.50
+Epoch 100/100 - Recon: 0.0913, VQ: 0.0019, Perplexity: 160.24
+Stage 1 complete!
+
+============================================================
+Stage 2: GAT + Fusion Training (7 slide(s))
+============================================================
+Epoch  50/200 - Spatial: 1.0191, CrossModal: 6.3227, Total: 1.3664
+Epoch 100/200 - Spatial: 0.9106, CrossModal: 5.7626, Total: 1.2436
+Epoch 150/200 - Spatial: 0.9014, CrossModal: 5.4372, Total: 1.1776
+Epoch 200/200 - Spatial: 0.8432, CrossModal: 5.0972, Total: 1.1038
+Stage 2 complete!
+
+============================================================
+Stage 3: End-to-End Fine-tuning (7 slide(s))
+============================================================
+Epoch  50/100 - Total: 1.0087, Recon: 0.0918, Perplexity: 212.27
+Epoch 100/100 - Total: 0.9262, Recon: 0.0919, Perplexity: 212.46
+Stage 3 complete!
+
+
+Ours (Inductive) - ARI: 0.5017, NMI: 0.5979, ACC: 0.6621
+
+--- Training STAGATE Baseline (Inductive) ---
+  Training STAGATE on concatenated training slides...
+  Combined training: 29091 spots, 3000 genes
+100%|██████████| 500/500 [06:48<00:00,  1.22it/s]
+  Applying to test slide (forward pass only)...
+100%|██████████| 100/100 [00:18<00:00,  5.34it/s]
+STAGATE (Inductive) - ARI: 0.3454, NMI: 0.4586, ACC: 0.5452
+
+================================================================================
+LOO Test Slide: 151508
+================================================================================
+Training slides: ['151507', '151509', '151510', '151669', '151670', '151671', '151672']
+
+--- Loading data with global HVG alignment ---
+Loading data from /Users/chris/Desktop/Research/DLPFC/data/Visium_DLPFC
+Data path: /Users/chris/Desktop/Research/DLPFC/data/Visium_DLPFC/data
+Ground truth path: /Users/chris/Desktop/Research/DLPFC/data/Visium_DLPFC/DLPFC_annotations
+Ground truth files: ['151672_truth.txt', '151509_truth.txt', '151674_truth.txt', '151510_truth.txt', '151673_truth.txt', '151508_truth.txt', '151675_truth.txt', '151669_truth.txt', '151670_truth.txt', '151676_truth.txt', '151671_truth.txt', '151507_truth.txt']
+Data files: ['151675.h5ad', '151507.h5ad', '151510.h5ad', '151674.h5ad', '151669.h5ad', '151673.h5ad', '151672.h5ad', '151671.h5ad', '151670.h5ad', '151509.h5ad', '151676.h5ad', '151508.h5ad']
+
+Computing GLOBAL HVGs across 7 slides: ['151507', '151509', '151510', '151669', '151670', '151671', '151672']
+  Combined: 28933 spots, 33538 common genes
+  Selected 3000 HVGs
+  Final HVG count (present in all slides): 3000
+
+Verifying gene alignment across slides...
+  ✓ All 12 slides have identical gene order
+  First 5 genes: ['AL627309.1', 'LINC00115', 'FAM41C', 'AL645608.1', 'PERM1']
+  Last 5 genes: ['MT-ATP8', 'MT-ND4L', 'BX004987.1', 'AC007325.2', 'AC240274.1']
+
+Sanity Check: Gene Alignment
+  Reference slide: 151675
+  Number of genes: 3000
+  First 5 genes: ['AL627309.1', 'LINC00115', 'FAM41C', 'AL645608.1', 'PERM1']
+  ✓ All 12 slides have identical gene order
+
+--- Converting to PyG Data ---
+Converting 151675 (extended edges=True)...
+Converting 151507 (extended edges=True)...
+Converting 151510 (extended edges=True)...
+Converting 151674 (extended edges=True)...
+Converting 151669 (extended edges=True)...
+Converting 151673 (extended edges=True)...
+Converting 151672 (extended edges=True)...
+Converting 151671 (extended edges=True)...
+Converting 151670 (extended edges=True)...
+Converting 151509 (extended edges=True)...
+Converting 151676 (extended edges=True)...
+Converting 151508 (extended edges=True)...
+
+--- Training VQVAE_GAT_DINOv2 (Inductive) ---
+============================================================
+Stage 1: VQ-VAE Pre-training (7 slide(s))
+============================================================
+Epoch  50/100 - Recon: 0.0885, VQ: 0.0023, Perplexity: 147.04
+Epoch 100/100 - Recon: 0.0877, VQ: 0.0017, Perplexity: 161.40
+Stage 1 complete!
+
+============================================================
+Stage 2: GAT + Fusion Training (7 slide(s))
+============================================================
+Epoch  50/200 - Spatial: 0.9945, CrossModal: 6.3605, Total: 1.3715
+Epoch 100/200 - Spatial: 0.9101, CrossModal: 5.7720, Total: 1.2454
+Epoch 150/200 - Spatial: 0.8611, CrossModal: 5.0302, Total: 1.0921
+Epoch 200/200 - Spatial: 0.8328, CrossModal: 4.9053, Total: 1.0643
+Stage 2 complete!
+
+============================================================
+Stage 3: End-to-End Fine-tuning (7 slide(s))
+============================================================
+Epoch  50/100 - Total: 1.0238, Recon: 0.0876, Perplexity: 209.31
+Epoch 100/100 - Total: 0.9149, Recon: 0.0877, Perplexity: 208.94
+Stage 3 complete!
+
+
+Ours (Inductive) - ARI: 0.4215, NMI: 0.5347, ACC: 0.6040
+
+--- Training STAGATE Baseline (Inductive) ---
+  Training STAGATE on concatenated training slides...
+  Combined training: 28933 spots, 3000 genes
+100%|██████████| 500/500 [06:56<00:00,  1.20it/s]
+  Applying to test slide (forward pass only)...
+100%|██████████| 100/100 [00:19<00:00,  5.23it/s]
+STAGATE (Inductive) - ARI: 0.2592, NMI: 0.3908, ACC: 0.4694
+
+================================================================================
+LOO Test Slide: 151509
+================================================================================
+Training slides: ['151507', '151508', '151510', '151669', '151670', '151671', '151672']
+
+--- Loading data with global HVG alignment ---
+Loading data from /Users/chris/Desktop/Research/DLPFC/data/Visium_DLPFC
+Data path: /Users/chris/Desktop/Research/DLPFC/data/Visium_DLPFC/data
+Ground truth path: /Users/chris/Desktop/Research/DLPFC/data/Visium_DLPFC/DLPFC_annotations
+Ground truth files: ['151672_truth.txt', '151509_truth.txt', '151674_truth.txt', '151510_truth.txt', '151673_truth.txt', '151508_truth.txt', '151675_truth.txt', '151669_truth.txt', '151670_truth.txt', '151676_truth.txt', '151671_truth.txt', '151507_truth.txt']
+Data files: ['151675.h5ad', '151507.h5ad', '151510.h5ad', '151674.h5ad', '151669.h5ad', '151673.h5ad', '151672.h5ad', '151671.h5ad', '151670.h5ad', '151509.h5ad', '151676.h5ad', '151508.h5ad']
+
+Computing GLOBAL HVGs across 7 slides: ['151507', '151508', '151510', '151669', '151670', '151671', '151672']
+  Combined: 28528 spots, 33538 common genes
+  Selected 3000 HVGs
+  Final HVG count (present in all slides): 3000
+
+Verifying gene alignment across slides...
+  ✓ All 12 slides have identical gene order
+  First 5 genes: ['AL627309.1', 'LINC00115', 'FAM41C', 'AL645608.1', 'RNF223']
+  Last 5 genes: ['MT-ATP8', 'MT-ND4L', 'BX004987.1', 'AC007325.2', 'AC240274.1']
+
+Sanity Check: Gene Alignment
+  Reference slide: 151675
+  Number of genes: 3000
+  First 5 genes: ['AL627309.1', 'LINC00115', 'FAM41C', 'AL645608.1', 'RNF223']
+  ✓ All 12 slides have identical gene order
+
+--- Converting to PyG Data ---
+Converting 151675 (extended edges=True)...
+Converting 151507 (extended edges=True)...
+Converting 151510 (extended edges=True)...
+Converting 151674 (extended edges=True)...
+Converting 151669 (extended edges=True)...
+Converting 151673 (extended edges=True)...
+Converting 151672 (extended edges=True)...
+Converting 151671 (extended edges=True)...
+Converting 151670 (extended edges=True)...
+Converting 151509 (extended edges=True)...
+Converting 151676 (extended edges=True)...
+Converting 151508 (extended edges=True)...
+
+--- Training VQVAE_GAT_DINOv2 (Inductive) ---
+============================================================
+Stage 1: VQ-VAE Pre-training (7 slide(s))
+============================================================
+Epoch  50/100 - Recon: 0.0923, VQ: 0.0023, Perplexity: 149.19
+Epoch 100/100 - Recon: 0.0916, VQ: 0.0016, Perplexity: 170.04
+Stage 1 complete!
+
+============================================================
+Stage 2: GAT + Fusion Training (7 slide(s))
+============================================================
+Epoch  50/200 - Spatial: 1.0576, CrossModal: 6.2496, Total: 1.3557
+Epoch 100/200 - Spatial: 0.9882, CrossModal: 5.6698, Total: 1.2328
+Epoch 150/200 - Spatial: 0.9266, CrossModal: 5.3781, Total: 1.1683
+Epoch 200/200 - Spatial: 0.8331, CrossModal: 4.7068, Total: 1.0247
+Stage 2 complete!
+
+============================================================
+Stage 3: End-to-End Fine-tuning (7 slide(s))
+============================================================
+Epoch  50/100 - Total: 0.9823, Recon: 0.0924, Perplexity: 216.22
+Epoch 100/100 - Total: 0.8845, Recon: 0.0916, Perplexity: 211.55
+Stage 3 complete!
+
+
+Ours (Inductive) - ARI: 0.3015, NMI: 0.4904, ACC: 0.5118
+
+--- Training STAGATE Baseline (Inductive) ---
+  Training STAGATE on concatenated training slides...
+  Combined training: 28528 spots, 3000 genes
+100%|██████████| 500/500 [06:24<00:00,  1.30it/s]
+  Applying to test slide (forward pass only)...
+100%|██████████| 100/100 [00:19<00:00,  5.18it/s]
+STAGATE (Inductive) - ARI: 0.3513, NMI: 0.5018, ACC: 0.5429
+
+================================================================================
+LOO Test Slide: 151510
+================================================================================
+Training slides: ['151507', '151508', '151509', '151669', '151670', '151671', '151672']
+
+--- Loading data with global HVG alignment ---
+Loading data from /Users/chris/Desktop/Research/DLPFC/data/Visium_DLPFC
+Data path: /Users/chris/Desktop/Research/DLPFC/data/Visium_DLPFC/data
+Ground truth path: /Users/chris/Desktop/Research/DLPFC/data/Visium_DLPFC/DLPFC_annotations
+Ground truth files: ['151672_truth.txt', '151509_truth.txt', '151674_truth.txt', '151510_truth.txt', '151673_truth.txt', '151508_truth.txt', '151675_truth.txt', '151669_truth.txt', '151670_truth.txt', '151676_truth.txt', '151671_truth.txt', '151507_truth.txt']
+Data files: ['151675.h5ad', '151507.h5ad', '151510.h5ad', '151674.h5ad', '151669.h5ad', '151673.h5ad', '151672.h5ad', '151671.h5ad', '151670.h5ad', '151509.h5ad', '151676.h5ad', '151508.h5ad']
+
+Computing GLOBAL HVGs across 7 slides: ['151507', '151508', '151509', '151669', '151670', '151671', '151672']
+  Combined: 28683 spots, 33538 common genes
+  Selected 3000 HVGs
+  Final HVG count (present in all slides): 3000
+
+Verifying gene alignment across slides...
+  ✓ All 12 slides have identical gene order
+  First 5 genes: ['AL627309.1', 'LINC00115', 'FAM41C', 'AL645608.1', 'RNF223']
+  Last 5 genes: ['S100B', 'MT-ATP8', 'MT-ND4L', 'BX004987.1', 'AC240274.1']
+
+Sanity Check: Gene Alignment
+  Reference slide: 151675
+  Number of genes: 3000
+  First 5 genes: ['AL627309.1', 'LINC00115', 'FAM41C', 'AL645608.1', 'RNF223']
+  ✓ All 12 slides have identical gene order
+
+--- Converting to PyG Data ---
+Converting 151675 (extended edges=True)...
+Converting 151507 (extended edges=True)...
+Converting 151510 (extended edges=True)...
+Converting 151674 (extended edges=True)...
+Converting 151669 (extended edges=True)...
+Converting 151673 (extended edges=True)...
+Converting 151672 (extended edges=True)...
+Converting 151671 (extended edges=True)...
+Converting 151670 (extended edges=True)...
+Converting 151509 (extended edges=True)...
+Converting 151676 (extended edges=True)...
+Converting 151508 (extended edges=True)...
+
+--- Training VQVAE_GAT_DINOv2 (Inductive) ---
+============================================================
+Stage 1: VQ-VAE Pre-training (7 slide(s))
+============================================================
+Epoch  50/100 - Recon: 0.0893, VQ: 0.0021, Perplexity: 156.07
+Epoch 100/100 - Recon: 0.0886, VQ: 0.0016, Perplexity: 168.79
+Stage 1 complete!
+
+============================================================
+Stage 2: GAT + Fusion Training (7 slide(s))
+============================================================
+Epoch  50/200 - Spatial: 1.0622, CrossModal: 6.6633, Total: 1.4389
+Epoch 100/200 - Spatial: 0.9857, CrossModal: 5.8762, Total: 1.2738
+Epoch 150/200 - Spatial: 0.9278, CrossModal: 5.3686, Total: 1.1665
+Epoch 200/200 - Spatial: 0.8636, CrossModal: 4.8131, Total: 1.0490
+Stage 2 complete!
+
+============================================================
+Stage 3: End-to-End Fine-tuning (7 slide(s))
+============================================================
+Epoch  50/100 - Total: 0.9918, Recon: 0.0888, Perplexity: 208.38
+Epoch 100/100 - Total: 0.8976, Recon: 0.0887, Perplexity: 205.15
+Stage 3 complete!
+
+
+Ours (Inductive) - ARI: 0.3239, NMI: 0.4975, ACC: 0.5367
+
+--- Training STAGATE Baseline (Inductive) ---
+  Training STAGATE on concatenated training slides...
+  Combined training: 28683 spots, 3000 genes
+100%|██████████| 500/500 [06:27<00:00,  1.29it/s]
+  Applying to test slide (forward pass only)...
+100%|██████████| 100/100 [00:18<00:00,  5.38it/s]
+STAGATE (Inductive) - ARI: 0.3353, NMI: 0.4606, ACC: 0.5220
+
+================================================================================
+LOO Test Slide: 151669
+================================================================================
+Training slides: ['151507', '151508', '151509', '151510', '151670', '151671', '151672']
+
+--- Loading data with global HVG alignment ---
+Loading data from /Users/chris/Desktop/Research/DLPFC/data/Visium_DLPFC
+Data path: /Users/chris/Desktop/Research/DLPFC/data/Visium_DLPFC/data
+Ground truth path: /Users/chris/Desktop/Research/DLPFC/data/Visium_DLPFC/DLPFC_annotations
+Ground truth files: ['151672_truth.txt', '151509_truth.txt', '151674_truth.txt', '151510_truth.txt', '151673_truth.txt', '151508_truth.txt', '151675_truth.txt', '151669_truth.txt', '151670_truth.txt', '151676_truth.txt', '151671_truth.txt', '151507_truth.txt']
+Data files: ['151675.h5ad', '151507.h5ad', '151510.h5ad', '151674.h5ad', '151669.h5ad', '151673.h5ad', '151672.h5ad', '151671.h5ad', '151670.h5ad', '151509.h5ad', '151676.h5ad', '151508.h5ad']
+
+Computing GLOBAL HVGs across 7 slides: ['151507', '151508', '151509', '151510', '151670', '151671', '151672']
+  Combined: 29656 spots, 33538 common genes
+  Selected 3000 HVGs
+  Final HVG count (present in all slides): 3000
+
+Verifying gene alignment across slides...
+  ✓ All 12 slides have identical gene order
+  First 5 genes: ['AL627309.1', 'LINC00115', 'FAM41C', 'AL645608.1', 'PERM1']
+  Last 5 genes: ['S100B', 'MT-ATP8', 'MT-ND4L', 'AC007325.2', 'AC240274.1']
+
+Sanity Check: Gene Alignment
+  Reference slide: 151675
+  Number of genes: 3000
+  First 5 genes: ['AL627309.1', 'LINC00115', 'FAM41C', 'AL645608.1', 'PERM1']
+  ✓ All 12 slides have identical gene order
+
+--- Converting to PyG Data ---
+Converting 151675 (extended edges=True)...
+Converting 151507 (extended edges=True)...
+Converting 151510 (extended edges=True)...
+Converting 151674 (extended edges=True)...
+Converting 151669 (extended edges=True)...
+Converting 151673 (extended edges=True)...
+Converting 151672 (extended edges=True)...
+Converting 151671 (extended edges=True)...
+Converting 151670 (extended edges=True)...
+Converting 151509 (extended edges=True)...
+Converting 151676 (extended edges=True)...
+Converting 151508 (extended edges=True)...
+
+--- Training VQVAE_GAT_DINOv2 (Inductive) ---
+============================================================
+Stage 1: VQ-VAE Pre-training (7 slide(s))
+============================================================
+Epoch  50/100 - Recon: 0.0992, VQ: 0.0023, Perplexity: 140.87
+Epoch 100/100 - Recon: 0.0983, VQ: 0.0017, Perplexity: 157.81
+Stage 1 complete!
+
+============================================================
+Stage 2: GAT + Fusion Training (7 slide(s))
+============================================================
+Epoch  50/200 - Spatial: 0.9535, CrossModal: 6.0608, Total: 1.3075
+Epoch 100/200 - Spatial: 0.8875, CrossModal: 5.6013, Total: 1.2090
+Epoch 150/200 - Spatial: 0.8694, CrossModal: 5.1292, Total: 1.1128
+Epoch 200/200 - Spatial: 0.8270, CrossModal: 4.8570, Total: 1.0541
+Stage 2 complete!
+
+============================================================
+Stage 3: End-to-End Fine-tuning (7 slide(s))
+============================================================
+Epoch  50/100 - Total: 0.9599, Recon: 0.0988, Perplexity: 213.08
+Epoch 100/100 - Total: 0.8888, Recon: 0.0987, Perplexity: 210.92
+Stage 3 complete!
+
+
+Ours (Inductive) - ARI: 0.3371, NMI: 0.5602, ACC: 0.5171
+
+--- Training STAGATE Baseline (Inductive) ---
+  Training STAGATE on concatenated training slides...
+  Combined training: 29656 spots, 3000 genes
+100%|██████████| 500/500 [06:23<00:00,  1.30it/s]
+  Applying to test slide (forward pass only)...
+100%|██████████| 100/100 [00:14<00:00,  6.98it/s]
+STAGATE (Inductive) - ARI: 0.1598, NMI: 0.3360, ACC: 0.3991
+
+================================================================================
+LOO Test Slide: 151670
+================================================================================
+Training slides: ['151507', '151508', '151509', '151510', '151669', '151671', '151672']
+
+--- Loading data with global HVG alignment ---
+Loading data from /Users/chris/Desktop/Research/DLPFC/data/Visium_DLPFC
+Data path: /Users/chris/Desktop/Research/DLPFC/data/Visium_DLPFC/data
+Ground truth path: /Users/chris/Desktop/Research/DLPFC/data/Visium_DLPFC/DLPFC_annotations
+Ground truth files: ['151672_truth.txt', '151509_truth.txt', '151674_truth.txt', '151510_truth.txt', '151673_truth.txt', '151508_truth.txt', '151675_truth.txt', '151669_truth.txt', '151670_truth.txt', '151676_truth.txt', '151671_truth.txt', '151507_truth.txt']
+Data files: ['151675.h5ad', '151507.h5ad', '151510.h5ad', '151674.h5ad', '151669.h5ad', '151673.h5ad', '151672.h5ad', '151671.h5ad', '151670.h5ad', '151509.h5ad', '151676.h5ad', '151508.h5ad']
+
+Computing GLOBAL HVGs across 7 slides: ['151507', '151508', '151509', '151510', '151669', '151671', '151672']
+  Combined: 29819 spots, 33538 common genes
+  Selected 3000 HVGs
+  Final HVG count (present in all slides): 3000
+
+Verifying gene alignment across slides...
+  ✓ All 12 slides have identical gene order
+  First 5 genes: ['AL627309.1', 'LINC00115', 'FAM41C', 'AL645608.1', 'PERM1']
+  Last 5 genes: ['MT-ATP8', 'MT-ND4L', 'BX004987.1', 'AC007325.2', 'AC240274.1']
+
+Sanity Check: Gene Alignment
+  Reference slide: 151675
+  Number of genes: 3000
+  First 5 genes: ['AL627309.1', 'LINC00115', 'FAM41C', 'AL645608.1', 'PERM1']
+  ✓ All 12 slides have identical gene order
+
+--- Converting to PyG Data ---
+Converting 151675 (extended edges=True)...
+Converting 151507 (extended edges=True)...
+Converting 151510 (extended edges=True)...
+Converting 151674 (extended edges=True)...
+Converting 151669 (extended edges=True)...
+Converting 151673 (extended edges=True)...
+Converting 151672 (extended edges=True)...
+Converting 151671 (extended edges=True)...
+Converting 151670 (extended edges=True)...
+Converting 151509 (extended edges=True)...
+Converting 151676 (extended edges=True)...
+Converting 151508 (extended edges=True)...
+
+--- Training VQVAE_GAT_DINOv2 (Inductive) ---
+============================================================
+Stage 1: VQ-VAE Pre-training (7 slide(s))
+============================================================
+Epoch  50/100 - Recon: 0.0970, VQ: 0.0024, Perplexity: 150.94
+Epoch 100/100 - Recon: 0.0960, VQ: 0.0017, Perplexity: 157.41
+Stage 1 complete!
+
+============================================================
+Stage 2: GAT + Fusion Training (7 slide(s))
+============================================================
+Epoch  50/200 - Spatial: 1.0364, CrossModal: 6.1212, Total: 1.3279
+Epoch 100/200 - Spatial: 0.9721, CrossModal: 5.5393, Total: 1.2051
+Epoch 150/200 - Spatial: 0.9143, CrossModal: 5.2193, Total: 1.1353
+Epoch 200/200 - Spatial: 0.8526, CrossModal: 4.4813, Total: 0.9815
+Stage 2 complete!
+
+============================================================
+Stage 3: End-to-End Fine-tuning (7 slide(s))
+============================================================
+Epoch  50/100 - Total: 0.9882, Recon: 0.0962, Perplexity: 207.43
+Epoch 100/100 - Total: 0.9057, Recon: 0.0960, Perplexity: 203.00
+Stage 3 complete!
+
+
+Ours (Inductive) - ARI: 0.2721, NMI: 0.4908, ACC: 0.4314
+
+--- Training STAGATE Baseline (Inductive) ---
+  Training STAGATE on concatenated training slides...
+  Combined training: 29819 spots, 3000 genes
+100%|██████████| 500/500 [06:06<00:00,  1.36it/s]
+  Applying to test slide (forward pass only)...
+100%|██████████| 100/100 [00:14<00:00,  6.86it/s]
+STAGATE (Inductive) - ARI: 0.0773, NMI: 0.2743, ACC: 0.3568
+
+================================================================================
+LOO Test Slide: 151671
+================================================================================
+Training slides: ['151507', '151508', '151509', '151510', '151669', '151670', '151672']
+
+--- Loading data with global HVG alignment ---
+Loading data from /Users/chris/Desktop/Research/DLPFC/data/Visium_DLPFC
+Data path: /Users/chris/Desktop/Research/DLPFC/data/Visium_DLPFC/data
+Ground truth path: /Users/chris/Desktop/Research/DLPFC/data/Visium_DLPFC/DLPFC_annotations
+Ground truth files: ['151672_truth.txt', '151509_truth.txt', '151674_truth.txt', '151510_truth.txt', '151673_truth.txt', '151508_truth.txt', '151675_truth.txt', '151669_truth.txt', '151670_truth.txt', '151676_truth.txt', '151671_truth.txt', '151507_truth.txt']
+Data files: ['151675.h5ad', '151507.h5ad', '151510.h5ad', '151674.h5ad', '151669.h5ad', '151673.h5ad', '151672.h5ad', '151671.h5ad', '151670.h5ad', '151509.h5ad', '151676.h5ad', '151508.h5ad']
+
+Computing GLOBAL HVGs across 7 slides: ['151507', '151508', '151509', '151510', '151669', '151670', '151672']
+  Combined: 29207 spots, 33538 common genes
+  Selected 3000 HVGs
+  Final HVG count (present in all slides): 3000
+
+Verifying gene alignment across slides...
+  ✓ All 12 slides have identical gene order
+  First 5 genes: ['AL627309.1', 'LINC00115', 'FAM41C', 'AL645608.1', 'PERM1']
+  Last 5 genes: ['MT-ATP8', 'MT-ND4L', 'BX004987.1', 'AC007325.2', 'AC240274.1']
+
+Sanity Check: Gene Alignment
+  Reference slide: 151675
+  Number of genes: 3000
+  First 5 genes: ['AL627309.1', 'LINC00115', 'FAM41C', 'AL645608.1', 'PERM1']
+  ✓ All 12 slides have identical gene order
+
+--- Converting to PyG Data ---
+Converting 151675 (extended edges=True)...
+Converting 151507 (extended edges=True)...
+Converting 151510 (extended edges=True)...
+Converting 151674 (extended edges=True)...
+Converting 151669 (extended edges=True)...
+Converting 151673 (extended edges=True)...
+Converting 151672 (extended edges=True)...
+Converting 151671 (extended edges=True)...
+Converting 151670 (extended edges=True)...
+Converting 151509 (extended edges=True)...
+Converting 151676 (extended edges=True)...
+Converting 151508 (extended edges=True)...
+
+--- Training VQVAE_GAT_DINOv2 (Inductive) ---
+============================================================
+Stage 1: VQ-VAE Pre-training (7 slide(s))
+============================================================
+Epoch  50/100 - Recon: 0.1009, VQ: 0.0024, Perplexity: 164.41
+Epoch 100/100 - Recon: 0.1001, VQ: 0.0018, Perplexity: 171.14
+Stage 1 complete!
+
+============================================================
+Stage 2: GAT + Fusion Training (7 slide(s))
+============================================================
+Epoch  50/200 - Spatial: 0.9708, CrossModal: 6.3560, Total: 1.3683
+Epoch 100/200 - Spatial: 0.9071, CrossModal: 5.6158, Total: 1.2139
+Epoch 150/200 - Spatial: 0.8544, CrossModal: 5.2033, Total: 1.1261
+Epoch 200/200 - Spatial: 0.8109, CrossModal: 5.0369, Total: 1.0885
+Stage 2 complete!
+
+============================================================
+Stage 3: End-to-End Fine-tuning (7 slide(s))
+============================================================
+Epoch  50/100 - Total: 0.9821, Recon: 0.1004, Perplexity: 208.13
+Epoch 100/100 - Total: 0.9042, Recon: 0.1005, Perplexity: 210.55
+Stage 3 complete!
+
+
+Ours (Inductive) - ARI: 0.4550, NMI: 0.5944, ACC: 0.5822
+
+--- Training STAGATE Baseline (Inductive) ---
+  Training STAGATE on concatenated training slides...
+  Combined training: 29207 spots, 3000 genes
+100%|██████████| 500/500 [06:34<00:00,  1.27it/s]
+  Applying to test slide (forward pass only)...
+100%|██████████| 100/100 [00:17<00:00,  5.74it/s]
+STAGATE (Inductive) - ARI: 0.1761, NMI: 0.3271, ACC: 0.4582
+
+================================================================================
+LOO Test Slide: 151672
+================================================================================
+Training slides: ['151507', '151508', '151509', '151510', '151669', '151670', '151671']
+
+--- Loading data with global HVG alignment ---
+Loading data from /Users/chris/Desktop/Research/DLPFC/data/Visium_DLPFC
+Data path: /Users/chris/Desktop/Research/DLPFC/data/Visium_DLPFC/data
+Ground truth path: /Users/chris/Desktop/Research/DLPFC/data/Visium_DLPFC/DLPFC_annotations
+Ground truth files: ['151672_truth.txt', '151509_truth.txt', '151674_truth.txt', '151510_truth.txt', '151673_truth.txt', '151508_truth.txt', '151675_truth.txt', '151669_truth.txt', '151670_truth.txt', '151676_truth.txt', '151671_truth.txt', '151507_truth.txt']
+Data files: ['151675.h5ad', '151507.h5ad', '151510.h5ad', '151674.h5ad', '151669.h5ad', '151673.h5ad', '151672.h5ad', '151671.h5ad', '151670.h5ad', '151509.h5ad', '151676.h5ad', '151508.h5ad']
+
+Computing GLOBAL HVGs across 7 slides: ['151507', '151508', '151509', '151510', '151669', '151670', '151671']
+  Combined: 29302 spots, 33538 common genes
+  Selected 3000 HVGs
+  Final HVG count (present in all slides): 3000
+
+Verifying gene alignment across slides...
+  ✓ All 12 slides have identical gene order
+  First 5 genes: ['AL627309.1', 'FAM41C', 'AL645608.1', 'PERM1', 'RNF223']
+  Last 5 genes: ['MT-ATP8', 'MT-ND4L', 'BX004987.1', 'AC007325.2', 'AC240274.1']
+
+Sanity Check: Gene Alignment
+  Reference slide: 151675
+  Number of genes: 3000
+  First 5 genes: ['AL627309.1', 'FAM41C', 'AL645608.1', 'PERM1', 'RNF223']
+  ✓ All 12 slides have identical gene order
+
+--- Converting to PyG Data ---
+Converting 151675 (extended edges=True)...
+Converting 151507 (extended edges=True)...
+Converting 151510 (extended edges=True)...
+Converting 151674 (extended edges=True)...
+Converting 151669 (extended edges=True)...
+Converting 151673 (extended edges=True)...
+Converting 151672 (extended edges=True)...
+Converting 151671 (extended edges=True)...
+Converting 151670 (extended edges=True)...
+Converting 151509 (extended edges=True)...
+Converting 151676 (extended edges=True)...
+Converting 151508 (extended edges=True)...
+
+--- Training VQVAE_GAT_DINOv2 (Inductive) ---
+============================================================
+Stage 1: VQ-VAE Pre-training (7 slide(s))
+============================================================
+Epoch  50/100 - Recon: 0.1008, VQ: 0.0026, Perplexity: 165.37
+Epoch 100/100 - Recon: 0.0997, VQ: 0.0019, Perplexity: 178.92
+Stage 1 complete!
+
+============================================================
+Stage 2: GAT + Fusion Training (7 slide(s))
+============================================================
+Epoch  50/200 - Spatial: 0.9678, CrossModal: 6.3991, Total: 1.3766
+Epoch 100/200 - Spatial: 0.9337, CrossModal: 5.7472, Total: 1.2428
+Epoch 150/200 - Spatial: 0.8956, CrossModal: 5.3387, Total: 1.1573
+Epoch 200/200 - Spatial: 0.8493, CrossModal: 5.0001, Total: 1.0850
+Stage 2 complete!
+
+============================================================
+Stage 3: End-to-End Fine-tuning (7 slide(s))
+============================================================
+Epoch  50/100 - Total: 0.9842, Recon: 0.1005, Perplexity: 214.64
+Epoch 100/100 - Total: 0.8884, Recon: 0.1002, Perplexity: 210.69
+Stage 3 complete!
+
+
+Ours (Inductive) - ARI: 0.5699, NMI: 0.5589, ACC: 0.6493
+
+--- Training STAGATE Baseline (Inductive) ---
+  Training STAGATE on concatenated training slides...
+  Combined training: 29302 spots, 3000 genes
+100%|██████████| 500/500 [06:21<00:00,  1.31it/s]
+  Applying to test slide (forward pass only)...
+100%|██████████| 100/100 [00:19<00:00,  5.22it/s]
+STAGATE (Inductive) - ARI: 0.3268, NMI: 0.4254, ACC: 0.5362

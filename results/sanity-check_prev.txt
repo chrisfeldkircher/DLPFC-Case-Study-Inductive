@@ -1,0 +1,28 @@
+=== Ours (Inductive) ===
+
+Sanity Check: Embedding Distribution
+  151507: var=0.1878, min_var=0.0110, mean=-0.0070
+  151508: var=0.2259, min_var=0.0091, mean=0.0058
+  151509: var=0.1812, min_var=0.0058, mean=0.0042
+  151510: var=0.1656, min_var=0.0104, mean=0.0083
+  151669: var=0.1488, min_var=0.0122, mean=0.0030
+  151670: var=0.1671, min_var=0.0055, mean=0.0045
+  151671: var=0.1426, min_var=0.0075, mean=0.0028
+  151672: var=0.2129, min_var=0.0075, mean=0.0047
+  Cross-slide mean spread: 0.0042
+  ✓ Embedding distribution check complete
+
+=== STAGATE (Inductive) ===
+
+Sanity Check: Embedding Distribution
+  151507: var=0.6018, min_var=0.0759, mean=0.9694
+  151508: var=0.7158, min_var=0.0821, mean=-0.0006
+  151509: var=0.7123, min_var=0.1664, mean=1.0943
+  151510: var=0.6062, min_var=0.0703, mean=0.4844
+  151669: var=0.2785, min_var=0.0590, mean=0.0914
+  151670: var=0.2936, min_var=0.0743, mean=1.0642
+  151671: var=0.5940, min_var=0.0888, mean=-0.7248
+  151672: var=0.5710, min_var=0.1004, mean=0.7536
+  Cross-slide mean spread: 0.5984
+  WARNING: Large cross-slide mean spread - embeddings may be slide-specific!
+  ✓ Embedding distribution check complete

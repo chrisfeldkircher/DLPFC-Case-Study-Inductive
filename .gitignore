@@ -1,0 +1,45 @@
+# OS / editor
+.DS_Store
+.vscode/
+
+# Python cache
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# Local datasets / private data
+data/HumanPilot/
+data/Visium_DLPFC/
+
+# Keep data loader code tracked
+!data/__init__.py
+!data/data.py
+
+# Embedded / external model repos
+model/DINOv2/
+model/DINOv2/UNI/
+
+# Model weights / checkpoints
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+ckpnts/
+model.pt
+
+# Feature caches / artifacts
+img_features_cache/
+*.pkl
+*.pickle
+*.h5ad
+*.h5
+
+# Notebook/runtime artifacts
+*.ipynb_checkpoints
+
+# Experiment outputs
+*.log
+*.out
+*.tmp
+figures_new/
+figures_old/
